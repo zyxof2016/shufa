@@ -1,0 +1,302 @@
+﻿﻿
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>书法字典_书法_在线书法篆刻学习资料</title>
+  <meta name="keywords" content="书法字典,书法" />
+  <meta name="description" content="书法字典是在线查询历代书法家作品，内容包括草书、行书、楷书、篆书、隶书等数以十万计的单字书体写法,还包括王羲之书法字典、米芾书法字典。还有历代名家资料，简历，书法作品详细介绍等内容。篆刻部分，收集从古至今各路书法名家经典作品万方以上。查询免费版免费入口" />
+  <link rel="shortcut icon" href="http://www.shufazidian.com/favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="http://www.shufazidian.com/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="css/colorbox.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="text/javascript" src="waterfall/js/jquery-1.6.1.min.js"></script>
+  <script type="text/javascript" src="waterfall/js/jquery.cookie-1.js"></script>
+  <script type="text/javascript" src="https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js"></script>
+  <style>
+    .kuang {
+      width: 780px;
+      background-color: #FFF;
+      margin: auto;
+      margin-top: 50px;
+      padding-bottom: 10px;
+    }
+
+    #fullbg {
+      background-color: Gray;
+      display: none;
+      z-index: 3;
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      filter: Alpha(Opacity=30);
+      /* IE */
+      -moz-opacity: 0.4;
+      /* Moz + FF */
+      opacity: 0.4;
+    }
+
+    #dialog {
+      position: absolute;
+      width: 320px;
+      height: 450px;
+      background: #ffffff;
+      display: none;
+      z-index: 5;
+      box-shadow: 5px 5px 30px 5px;
+    }
+
+    #dialog_content {
+      padding: 0 5px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- JS遮罩层 -->
+  <div id="fullbg"></div>
+  <!-- end JS遮罩层 -->
+  <!-- 对话框 -->
+  <div id="dialog">
+    <div style=" border-bottom: 1px solid #ededed; padding: 8px; margin-bottom: 8px;">
+      <div style="display: inline-block;width: 270px;font-size: 14px;">书法字典</div><a id="btnCloseDialog" href="javascript:void(0)">关闭</a>
+    </div>
+    <div id="dialog_content">
+      <div id="wxLogin" style="margin: 0 5px;"></div>
+    </div>
+  </div>
+  <div id="top-nav">
+    <div class="bd" style="height:30px;">
+      <div class="logo-search" style="height:30px;">
+        <div class="content" style="height:30px; line-height:30px;">
+          <a href="javascript:addFavorite();" id="addFavorite">收藏本站</a> |   | <a href="javascript:login();" id="aLogin">登录</a> <a href="/user_center.php" id="aUserCenter">个人中心</a>
+        </div>
+      </div>
+    </div>
+    <div class="Shadow">
+    </div>
+  </div>
+
+  <div class="kuang">
+    <div style="width:780px; text-align:center; ">
+      <a href="https://www.shufazidian.com/" title="书法字典">
+        <img src="image/newLogo.jpg" width="255" height="158" alt="书法字典" /></a>
+    </div>
+    <div class="search" style="width:370px; height:70px; margin:auto;">
+    <form name="form1" method="post" action="s.php" onsubmit="var s=this.sort.value;if(s==='gangbi'){this.action='gangbi.php';}else if(s==='shiliang'){this.action='s_sl.php';}">
+        <input name="wd" type="text" id="wd" value="请输入汉字"  onfocus="this.value = '';" onblur="if(this.value==''){this.value = '请在此输入汉字.'}">
+        <input type="hidden" name="txt" value="" />
+        <input type="hidden" name="_stoken" value="d4cf4b8621023dbd31bb5d6e06c87ffc" />
+        <select name="sort" id="sort" >
+            <option value="8"  selected>行　　书</option>
+            <option value="9" >楷　　书</option>
+            <option value="7" >草　　书</option>
+            <option value="1" >章　　草</option>
+            <option value="6" >隶　　书</option>
+            <option value="5" >魏　　碑</option>
+            <option value="4" >简　　牍</option>
+            <option value="3" >篆　　书</option>
+        	<!--option value="0">高清所有</option-->
+            <option value="shiliang" >png大图</option>
+            <option value="gangbi" >钢　　笔</option>
+          </select>
+        <button type="submit"></button>
+      </form>
+    </div>
+    <div class="search" style="width:370px; height:70px; margin:auto;">
+    <form name="form2" method="post" action="s.php">
+        <input name="wd" type="text" id="wd" value="请输入汉字"  onfocus="this.value = '';" onblur="if(this.value==''){this.value = '请在此输入汉字'}">
+        <input type="hidden" name="_stoken" value="d4cf4b8621023dbd31bb5d6e06c87ffc" />
+        <select name="sort" id="sort" >
+            <option value="12">篆　　刻</option>
+          </select>
+        <button type="submit"></button>
+      </form>
+    </div>
+    <div class="search" style="width:370px; height:70px; margin:auto;">
+    <form name="form3" method="post" action="gangbi.php">
+        <input name="wd" type="text" id="wd" value="请输入汉字"  onfocus="this.value = '';" onblur="if(this.value==''){this.value = '请在此输入汉字'}">
+        <input type="hidden" name="_stoken" value="d4cf4b8621023dbd31bb5d6e06c87ffc" />
+        <select name="sort" id="sort" >
+            <option value="gangbi">钢　　笔</option>
+          </select>
+        <button type="submit"></button>
+      </form>
+    </div>
+    <div style=" width:600px; margin:0 auto;color:#666; text-align:center; line-height:20px;"><b>点击搜索出来的图片可以放大的。</b>觉得好，可别忘记告诉你的朋友哦！<br /><a href="jizi/">
+        <h3>点击进入</h3> <h1>诗词集字</h1>
+      </a></div>
+
+
+    <div style="width:780px; text-align:center; padding-top:50px;">
+      <img src="image/pic.jpg" width="695" height="147" />
+    </div>
+  </div>
+  <script>
+    var addFavorite = function() {
+      try {
+        window.external.addFavorite("https://www.shufazidian.com", "书法字典");
+      } catch (e) {
+        try {
+          window.sidebar.addPanel("书法字典", "https://www.shufazidian.com", "");
+        } catch (e) {
+          alert("加入收藏失败，请使用Ctrl+D进行添加");
+        }
+      }
+    };
+    var sethomepage = function() {
+      if (document.all) {
+        document.body.style.behavior = 'url(#default#homepage)';
+        document.body.setHomePage("https://www.shufazidian.com");
+      } else if (window.sidebar) {
+        if (window.netscape) {
+          try {
+            netscape.security.PrivilegeManager
+              .enablePrivilege("UniversalXPConnect");
+          } catch (e) {
+            alert("当前浏览器暂无此功能，请手动设置。");
+          }
+        }
+        var prefs = Components.classes['@mozilla.org/preferences-service;1']
+          .getService(Components.interfaces.nsIPrefBranch);
+        prefs.setCharPref('browser.startup.homepage', location.href);
+      }
+    };
+  </script>
+
+  <div class="pt12" style="text-align:center; margin:20px;">
+    <p>
+      <a href=wenzhang.php>书法文章</a> | <a href=zitie.php>古代字帖集</a> | <a href=shufajia.php>书法家简介</a> | <a href="shuji/xingshu.html" title="行书学习指南">行书学习</a> | <a href="shuji/kaishu.html" title="楷书">楷书学习</a> | <a href="shuji/lishu.html" title="隶书">隶书学习</a> | <a href=aboutus.html>关于书法字典</a> | <a href=jtzft.html>简体转繁体</a>
+    </p>
+    <p>©2013 <a href="https://www.shufazidian.com/">书法字典</a> <a href="https://beian.miit.gov.cn/">闽ICP备09037507号-1</a></p>
+  </div>
+  <script>
+    var userInfo = null;
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?5ac259f575081df787744e91bb73f04e";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+
+
+    $(function() {
+      getUserInfo();
+    });
+
+    $("#btnCloseDialog").click(function() {
+      closeBg();
+    });
+
+    window.addEventListener('message', function(e) {
+      if (e.origin == "https://wxapp-a.shufazidian.com") {
+        $("#wxLogin").empty();
+        closeBg();
+        $.cookie('user_id', e.data.id, {
+          expires: 7
+        });
+        getUserInfo(function() {
+          if (userInfo.vip == 0) {
+            showVip();
+          }
+        });
+      }
+    });
+
+    var getUserInfo = function(callback) {
+      var user_id = $.cookie('user_id');
+      if (user_id != null) {
+        $('#aLogin').hide();
+        $('#aUserCenter').show();
+      } else {
+        $('#aLogin').show();
+        $('#aUserCenter').hide();
+      }
+    };
+
+    var login = function() {
+      showBg('dialog', 'dialog_content');
+      $('#wxLogin').show();
+      var obj = new WxLogin({
+        self_redirect: true,
+        id: "wxLogin",
+        appid: "wx5d5e6308e4f2ea4e",
+        scope: "snsapi_login",
+        redirect_uri: "https://wxapp-a.shufazidian.com/storm.php/web_wechat_login"
+      });
+    };
+
+    function showBg(ct, content) {
+      var bH = $("body").height();
+      var bW = $("body").width() + 16;
+      var objWH = getObjWh(ct);
+      $("#fullbg").css({
+        width: bW,
+        height: bH,
+        display: "block"
+      });
+      var tbT = objWH.split("|")[0] + "px";
+      var tbL = objWH.split("|")[1] + "px";
+      $("#" + ct).css({
+        top: tbT,
+        left: tbL,
+        display: "block"
+      });
+      $("#" + content).show();
+      $(window).scroll(function() {
+        resetBg()
+      });
+      $(window).resize(function() {
+        resetBg()
+      });
+    }
+
+    function getObjWh(obj) {
+      var st = document.documentElement.scrollTop; //滚动条距顶部的距离 
+      var sl = document.documentElement.scrollLeft; //滚动条距左边的距离 
+      var ch = document.documentElement.clientHeight; //屏幕的高度 
+      var cw = document.documentElement.clientWidth; //屏幕的宽度 
+      var objH = $("#" + obj).height(); //浮动对象的高度 
+      var objW = $("#" + obj).width(); //浮动对象的宽度 
+      var objT = Number(st) + (Number(ch) - Number(objH)) / 2;
+      var objL = Number(sl) + (Number(cw) - Number(objW)) / 2;
+      return objT + "|" + objL;
+    }
+
+    function resetBg() {
+      var fullbg = $("#fullbg").css("display");
+      if (fullbg == "block") {
+        var bH2 = $("body").height();
+        var bW2 = $("body").width() + 16;
+        $("#fullbg").css({
+          width: bW2,
+          height: bH2
+        });
+        var objV = getObjWh("dialog");
+        var tbT = objV.split("|")[0] + "px";
+        var tbL = objV.split("|")[1] + "px";
+        $("#dialog").css({
+          top: tbT,
+          left: tbL
+        });
+      }
+    }
+
+    //关闭灰色JS遮罩层和操作窗口 
+    function closeBg() {
+      $("#fullbg").css("display", "none");
+      $("#dialog").css("display", "none");
+    }
+  </script>
+  <script src="waterfall/js/tabswitch.js"></script>
+  <script src="waterfall/js/woo-1.js"></script>
+  <script type="text/javascript" src="fangda/js/jquery.mousewheel-3.0.2.pack.js"></script>
+  <script type="text/javascript" src="fangda/js/jquery.fancybox-1.3.1.js"></script>
+  <script type="text/javascript" src="fangda/js/pngobject.js"></script>
+</body>
+
+</html>

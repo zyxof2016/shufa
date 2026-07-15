@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Training data (large image files)
+pipeline_data/scraped/
+pipeline_data/scraped_xiaokai/
+pipeline_data/scraped_xingshu/
+pipeline_data/scraped_shoujin/
+pipeline_data/dataset/
+pipeline_data/models/
+pipeline_data/checkpoints/
+pipeline_data/fonts/
+*.pt
+*.pth
+*.onnx
+*.tflite
+
+# Logs
+*.log
+
+# Progress files
+_progress.json
+
+# External repos
+pipeline_data/calligraphy_raw/kirosc_repo/
+
+# Qoder wiki cache
+.qoder/repowiki/

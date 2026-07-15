@@ -1,0 +1,637 @@
+﻿<!doctype html>
+<html>
+
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<title>查询结果_书法字典</title>
+	<meta name="keywords" content="书法字典" />
+	<meta name="description" content="书法艺术在我国有着几千年的历史。自古以来，书法不仅有着广泛的实用价值，而且还是我国特有的最富于民族特色和历史悠久的一门传统艺术。书法艺术的创作和欣赏，经我们的生活带来美的享受。书法字典是书法艺术集萃的体现。" />
+	<link rel="shortcut icon" href="favicon.ico">
+	<link href=css/style.css rel=stylesheet id=szz type=text/css>
+	<link rel="stylesheet" href="css/main.css">
+	<link rel="icon" type="image/gif" href="animated_favicon1.gif">
+	<link rel="stylesheet" href="waterfall/css/reset.css" />
+	<link rel="stylesheet" href="waterfall/css/main.css" />
+	<link rel="stylesheet" href="waterfall/css/woo.css" />
+	<link rel="stylesheet" href="waterfall/css/gotop.css" />
+	<link rel="stylesheet" href="waterfall/css/jquery.toast.css" />
+	<link rel="stylesheet" href="fangda/style/jquery.fancybox-1.3.1.css" type="text/css" />
+	<script type="text/javascript" src="waterfall/js/jquery-1.6.1.min.js"></script>
+	<script type="text/javascript" src="waterfall/js/jquery.cookie-1.js"></script>
+	<script type="text/javascript" src="waterfall/js/jquery.qrcode.min.js"></script>
+	<script type="text/javascript" src="waterfall/js/jquery.toast.js"></script>
+
+	<script src="waterfall/js/tabswitch.js"></script>
+	<script src="waterfall/js/woo-1.js"></script>
+	<script type="text/javascript" src="fangda/js/jquery.mousewheel-3.0.2.pack.js"></script>
+	<script type="text/javascript" src="fangda/js/jquery.fancybox-1.3.1.js"></script>
+	<script type="text/javascript" src="fangda/js/pngobject.js"></script>
+	<script type="text/javascript" src="https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js"></script>
+	<script>
+		function dd3(imgsrc, name) {
+			const image = new Image();
+			// 解决跨域 Canvas 污染问题
+			image.setAttribute('crossOrigin', 'anonymous');
+			image.onload = function () {
+				const canvas = document.createElement('canvas');
+				canvas.width = image.width;
+				canvas.height = image.height;
+				const context = canvas.getContext('2d');
+				context.drawImage(image, 0, 0, image.width, image.height);
+				const url = canvas.toDataURL('image/png');
+				const a = document.createElement('a');
+				const event = new MouseEvent('click');
+				a.download = name || 'photo';
+				a.href = url;
+				a.dispatchEvent(event);
+			};
+			image.src = imgsrc;
+		}
+
+	//禁止拖拽图片到新窗口
+	function imgdragstart(){return false;}
+</script>
+</head>
+<style>
+.btnYuantie {
+	font-size:16px;
+}
+</style>
+<body>
+	<!-- JS遮罩层 -->
+	<div id="fullbg"></div>
+	<!-- end JS遮罩层 -->
+	<!-- 对话框 -->
+	<div id="dialog">
+		<div style=" border-bottom: 1px solid #ededed; padding: 8px; margin-bottom: 8px;">
+			<div style="display: inline-block;width: 270px;font-size: 14px;">书法字典</div><a id="btnCloseDialog" href="javascript:void(0)">关闭</a>
+		</div>
+		<div id="dialog_content">
+			<div id="wxLogin" style="margin: 0 5px;"></div>
+			<div id="payQrcode">
+				<div class="pay_title">请使用微信扫码支付</div>
+				<div id="payQrcode_inner">
+				</div>
+			</div>
+			<div id="vipForm" style="display: none;">
+				<div class="row_vip">请开通VIP/专属特权</div>
+				<div class="row_vip">1、可以查看大图</div>
+				<div class="row_vip">2、可以保存大图</div>
+				<div class="row_vip">3、可以收藏大图</div>
+				<div class="row_vip" style="border-bottom: thin dashed #999;padding-bottom: 10px;">4、页面上无广告</div>
+
+
+				<div class="row_vip"><input class="radio_vip_type" name="vip_type" type="radio" value="1" />56元　一年会员</div>
+				<div class="row_vip"><input class="radio_vip_type" name="vip_type" type="radio" value="2" checked />138元　三年会员</div>
+				<div class="row_vip"><input class="radio_vip_type" name="vip_type" type="radio" value="3" />298元　永久会员</div>
+				<div class="row_vip"><button id="btnPayVip" type="button" onclick="payVip();">立即开通</button></div>
+                <div class="row_vip">如需发票请联系小编，请加微信：sfzd99</div>
+			</div>
+		</div>
+	</div>
+	<div id="top-nav">
+		<div class="bd">
+			<div class="logo-search">
+				<div class="logo" style="overflow:hidden;"><a href="https://www.shufazidian.com/" style="width:185px; height:46px;"></a></div>
+				<div class="search">
+					<form name="form0" method="post" action="s.php">
+						<input name="wd" type="text" id="wd" value="永">
+                        <input type="hidden" name="txt" value="" />
+                        <input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" />
+						<select name="sort" id="sort" >
+							<option value="8" >行　　书</option>
+							<option value="9" >楷　　书</option>
+							<option value="7" >草　　书</option>
+							<option value="1" selected>章　　草</option>
+							<option value="6" >隶　　书</option>
+							<option value="5" >魏　　碑</option>
+							<option value="4" >简　　牍</option>
+							<option value="3" >篆　　书</option>
+							<!--option value="0" >高清所有</option-->
+							<option value="12" >篆　　刻</option>
+							<option value="13" >png大图</option>
+						</select>
+						<button type="submit"></button>
+					</form>
+				</div>
+                                <div style="float:left; font-size:16px; margin-top:7px; line-height:30px; height:30px;">
+                 <div style="float:left;margin-right:2px; background-color:#339900; color:#FFF;height:30px; width:30px; text-align:center;cursor: pointer;border: 1px solid #999;"><form name="f0" method="post" action="s.php"><input type="hidden" name="sort" value="1" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="f0.submit()">永</span></form></div>                
+                </div>
+                				<div class="content">
+					<a href="javascript:login();" id="aLogin">登录</a>
+					<a href="/user_center.php" id="aUserCenter">个人中心</a>
+					<!-- <a href="javascript:addFavorite();" id="addFavorite">收藏本站</a> | <a href="liuyan" target="_blank">在线留言</a> -->
+				</div>
+			</div>
+
+			<ol id="filters">
+				<li >
+					<form name="form3" method="post" action="s.php"><input type="hidden" name="sort" value="3" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form3.submit()">篆书</span></form>
+				</li>
+				<li >
+					<form name="form2" method="post" action="s.php"><input type="hidden" name="sort" value="12" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form2.submit()">篆刻</span></form>
+				</li>
+				<li >
+					<form name="form4" method="post" action="s.php"><input type="hidden" name="sort" value="4" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form4.submit()">简牍</span></form>
+				</li>
+				<li >
+					<form name="form6" method="post" action="s.php"><input type="hidden" name="sort" value="6" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form6.submit()">隶书</span></form>
+				</li>
+				<li >
+					<form name="form5" method="post" action="s.php"><input type="hidden" name="sort" value="5" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form5.submit()">魏碑</span></form>
+				</li>
+				<li >
+					<form name="form7" method="post" action="s.php"><input type="hidden" name="sort" value="7" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form7.submit()">草书</span></form>
+				</li>
+				<li  class='active'>
+					<form name="form1" method="post" action="s.php"><input type="hidden" name="sort" value="1" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form1.submit()">章草</span></form>
+				</li>
+				<li >
+					<form name="form8" method="post" action="s.php"><input type="hidden" name="sort" value="8" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form8.submit()">行书</span></form>
+				</li>
+				<li >
+					<form name="form9" method="post" action="s.php"><input type="hidden" name="sort" value="9" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form9.submit()">楷书</span></form>
+				</li>
+				<li >
+					<form name="form13" method="post" action="s.php"><input type="hidden" name="sort" value="13" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form13.submit()">png大图</span></form>
+				</li>
+				<li style="width: 130px;">
+					<form name="form11" method="post" action="gangbi.php"><input type="hidden" name="sort" value="gangbi" /><input type="hidden" name="wd" value="永" /><input type="hidden" name="txt" value="永" /><input type="hidden" name="_stoken" value="841877c3bfa85964e78993590fe239ef" /><span onclick="form11.submit()">钢笔</span></form>
+				</li>
+				<li style="width: 109px;"><a href="jizi/" target="_blank">书法集字字典</a></li>
+				<li style="width: 150px;">点击以下图片可以放大</li>
+			</ol>
+		</div>
+		<div class="Shadow">
+		</div>
+	</div>
+
+	<div style='height:100px;'></div><div id="content">
+	
+		<div class="newinfo">
+			<div style="float:left; padding:10px; padding-top:3px;"><div style='font-size: 16px;'>永　拼音：yǒng 　　</div><div style='color:#999;font-size: 16px;''>【说文解字】</div><div> <b>永</b>: 長也。象水坙理之長。《詩》曰：“江之永矣。”凡永之屬皆从永。&nbsp;<span class='zidian_new_js'><a href='zidian/pc/790.html' target='_blank'>查看更多解释>></a></span></div></div>
+			<div style="float:right" id="ad_a">			</div>
+		</div>
+		<div id="woo-holder">
+			<!-- When gotop button is clicked, scrollbar will be positioned where the anchor is. -->
+			<a class="woo-swa" name="woo-anchor"></a>
+	
+			<div class="woo-swb">
+				<div id="woo-loading" class="woo-loading">
+					查询结果有点多，正在加载图片，请稍等...
+				</div>
+				<div class="woo-pcont woo-masned my-pic"><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:155px;"><a id="gaoqing_658893" zt="0" tu="49_o54a51.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/49_o54a51.jpg" title="汉 · 邓骘 · 邓骘书" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/49_o54a51.jpg" height="155"  width="120" /></a></div><div class="g">汉 · <a class="btnSFJ" href="javascript:void(0)" sfj="邓骘">邓骘</a> · 邓骘书<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/49_o54a51.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:132px;"><a id="gaoqing_669930" zt="0" tu="29_r162a2121.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/6/29_r162a2121.jpg" title="汉 · 佚名 · 居延汉简" ><img src="https://wxapp-b.shufazidian.com/gq/6/6/1/29_r162a2121.jpg" height="132"  width="120" /></a></div><div class="g">汉 · 居延汉简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/29_r162a2121.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:130px;"><a id="gaoqing_669931" zt="0" tu="29_r163a2130.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/29_r163a2130.jpg" title="汉 · 佚名 · 居延汉简" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/29_r163a2130.jpg" height="130"  width="120" /></a></div><div class="g">汉 · 居延汉简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/29_r163a2130.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:127px;"><a id="gaoqing_669932" zt="0" tu="29_r164a3144.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/6/29_r164a3144.jpg" title="汉 · 佚名 · 居延汉简" ><img src="https://wxapp-b.shufazidian.com/gq/6/6/1/29_r164a3144.jpg" height="127"  width="120" /></a></div><div class="g">汉 · 居延汉简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/29_r164a3144.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687646" zt="0" tu="86_s1835a12610386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/86_s1835a12610386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/86_s1835a12610386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1835a12610386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687647" zt="0" tu="86_s1836a12612386.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/6/86_s1836a12612386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp-b.shufazidian.com/gq/6/6/1/86_s1836a12612386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1836a12612386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687648" zt="0" tu="86_s1837a1261386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/86_s1837a1261386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/86_s1837a1261386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1837a1261386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687649" zt="0" tu="86_s1838a1262386.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/6/86_s1838a1262386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp-b.shufazidian.com/gq/6/6/1/86_s1838a1262386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1838a1262386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687650" zt="0" tu="86_s1839a1263386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/86_s1839a1263386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/86_s1839a1263386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1839a1263386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687651" zt="0" tu="86_s1840a1264386.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/6/86_s1840a1264386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp-b.shufazidian.com/gq/6/6/1/86_s1840a1264386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1840a1264386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687652" zt="0" tu="86_s1841a1265386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/86_s1841a1265386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/86_s1841a1265386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1841a1265386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687653" zt="0" tu="86_s1842a1266386.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/6/86_s1842a1266386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp-b.shufazidian.com/gq/6/6/1/86_s1842a1266386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1842a1266386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_687654" zt="0" tu="86_s1843a1268386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/6/86_s1843a1268386.jpg" title="汉 · 佚名 · 居延简" ><img src="https://wxapp.shufazidian.com/gq/6/6/1/86_s1843a1268386.jpg" height="129"  width="120" /></a></div><div class="g">汉 · 居延简<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/6/86_s1843a1268386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:123px;"><a id="gaoqing_885063" zt="0" tu="26_bw97a1957.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/7/6/26_bw97a1957.jpg" title="汉 · 佚名 · 死驹劾状册" ><img src="https://wxapp-b.shufazidian.com/gq/7/6/1/26_bw97a1957.jpg" height="123"  width="120" /></a></div><div class="g">汉 · 死驹劾状册<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/26_bw97a1957.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:121px;"><a id="gaoqing_885064" zt="0" tu="26_bw98a2010.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/7/6/26_bw98a2010.jpg" title="汉 · 佚名 · 死驹劾状册" ><img src="https://wxapp.shufazidian.com/gq/7/6/1/26_bw98a2010.jpg" height="121"  width="120" /></a></div><div class="g">汉 · 死驹劾状册<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/26_bw98a2010.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:126px;"><a id="gaoqing_885065" zt="0" tu="26_bw99a2039.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/7/6/26_bw99a2039.jpg" title="汉 · 佚名 · 死驹劾状册" ><img src="https://wxapp-b.shufazidian.com/gq/7/6/1/26_bw99a2039.jpg" height="126"  width="120" /></a></div><div class="g">汉 · 死驹劾状册<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/26_bw99a2039.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:168px;"><a id="gaoqing_885447" zt="0" tu="27_bw329a1126.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/7/6/27_bw329a1126.jpg" title="汉 · 佚名 · 永元器物簿" ><img src="https://wxapp.shufazidian.com/gq/7/6/1/27_bw329a1126.jpg" height="168"  width="120" /></a></div><div class="g">汉 · 永元器物簿<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/27_bw329a1126.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:93px;"><a id="gaoqing_885448" zt="0" tu="27_bw330a7127.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/7/6/27_bw330a7127.jpg" title="汉 · 佚名 · 永元器物簿" ><img src="https://wxapp-b.shufazidian.com/gq/7/6/1/27_bw330a7127.jpg" height="93"  width="120" /></a></div><div class="g">汉 · 永元器物簿<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/27_bw330a7127.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:115px;"><a id="gaoqing_885449" zt="0" tu="27_bw331a76.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/7/6/27_bw331a76.jpg" title="汉 · 佚名 · 永元器物簿" ><img src="https://wxapp.shufazidian.com/gq/7/6/1/27_bw331a76.jpg" height="115"  width="120" /></a></div><div class="g">汉 · 永元器物簿<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/27_bw331a76.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:152px;"><a id="gaoqing_885450" zt="0" tu="27_bw332a888.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/7/6/27_bw332a888.jpg" title="汉 · 佚名 · 永元器物簿" ><img src="https://wxapp-b.shufazidian.com/gq/7/6/1/27_bw332a888.jpg" height="152"  width="120" /></a></div><div class="g">汉 · 永元器物簿<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/6/27_bw332a888.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_671069" zt="0" tu="7_s613a12710387.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/7/7_s613a12710387.jpg" title="三国 · 曹植 · 曹植书赋稿长卷" ><img src="https://wxapp.shufazidian.com/gq/6/7/1/7_s613a12710387.jpg" height="129"  width="120" /></a></div><div class="g">三国 · <a class="btnSFJ" href="javascript:void(0)" sfj="曹植">曹植</a> · 曹植书赋稿长卷<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/7/7_s613a12710387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_671070" zt="0" tu="7_s614a12711387.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/7/7_s614a12711387.jpg" title="三国 · 曹植 · 曹植书赋稿长卷" ><img src="https://wxapp-b.shufazidian.com/gq/6/7/1/7_s614a12711387.jpg" height="129"  width="120" /></a></div><div class="g">三国 · <a class="btnSFJ" href="javascript:void(0)" sfj="曹植">曹植</a> · 曹植书赋稿长卷<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/7/7_s614a12711387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_671071" zt="0" tu="7_s615a1278387.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/7/7_s615a1278387.jpg" title="三国 · 曹植 · 曹植书赋稿长卷" ><img src="https://wxapp.shufazidian.com/gq/6/7/1/7_s615a1278387.jpg" height="129"  width="120" /></a></div><div class="g">三国 · <a class="btnSFJ" href="javascript:void(0)" sfj="曹植">曹植</a> · 曹植书赋稿长卷<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/7/7_s615a1278387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:119px;"><a id="gaoqing_656818" zt="0" tu="27_o47a137.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/8/27_o47a137.jpg" title="晋 · 王献之 · 跋刘歆序六艺为九种" ><img src="https://wxapp-b.shufazidian.com/gq/6/8/1/27_o47a137.jpg" height="119"  width="120" /></a></div><div class="g">晋 · <a class="btnSFJ" href="javascript:void(0)" sfj="王献之">王献之</a> · 跋刘歆序六艺为九种<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/8/27_o47a137.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:140px;"><a id="gaoqing_663863" zt="0" tu="43_p557a1952.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/8/43_p557a1952.jpg" title="晋 · 索靖 · 月仪帖" ><img src="https://wxapp.shufazidian.com/gq/6/8/1/43_p557a1952.jpg" height="140"  width="120" /></a></div><div class="g">晋 · <a class="btnSFJ" href="javascript:void(0)" sfj="索靖">索靖</a> · 月仪帖<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/8/43_p557a1952.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_672308" zt="0" tu="13_s517a1267386.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/14/13_s517a1267386.jpg" title="元 · 赵孟頫 · 千字文" ><img src="https://wxapp-b.shufazidian.com/gq/6/14/1/13_s517a1267386.jpg" height="129"  width="120" /></a></div><div class="g">元 · <a class="btnSFJ" href="javascript:void(0)" sfj="赵孟頫">赵孟頫</a> · 千字文<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/14/13_s517a1267386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_677594" zt="0" tu="17_s503a1269386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/14/17_s503a1269386.jpg" title="元 · 鲜于枢 · 千字文" ><img src="https://wxapp.shufazidian.com/gq/6/14/1/17_s503a1269386.jpg" height="129"  width="120" /></a></div><div class="g">元 · <a class="btnSFJ" href="javascript:void(0)" sfj="鲜于枢">鲜于枢</a> · 千字文<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/14/17_s503a1269386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_680744" zt="0" tu="39_s644a1276387.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/15/39_s644a1276387.jpg" title="明 · 佚名 · 章草草诀歌" ><img src="https://wxapp-b.shufazidian.com/gq/6/15/1/39_s644a1276387.jpg" height="129"  width="120" /></a></div><div class="g">明 · 章草草诀歌<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/15/39_s644a1276387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_682242" zt="0" tu="50_s43a1272387.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/15/50_s43a1272387.jpg" title="明 · 杨嘉祚 · 先文贞埔仁庙帖" ><img src="https://wxapp.shufazidian.com/gq/6/15/1/50_s43a1272387.jpg" height="129"  width="120" /></a></div><div class="g">明 · <a class="btnSFJ" href="javascript:void(0)" sfj="杨嘉祚">杨嘉祚</a> · 先文贞埔仁庙帖<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/15/50_s43a1272387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_684105" zt="0" tu="59_s168a1279387.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/15/59_s168a1279387.jpg" title="明 · 祝允明 · 题先露八人" ><img src="https://wxapp-b.shufazidian.com/gq/6/15/1/59_s168a1279387.jpg" height="129"  width="120" /></a></div><div class="g">明 · <a class="btnSFJ" href="javascript:void(0)" sfj="祝允明">祝允明</a> · 题先露八人<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/15/59_s168a1279387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_684757" zt="0" tu="62_s508a12611386.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/15/62_s508a12611386.jpg" title="明 · 赵雍 · 千字文" ><img src="https://wxapp.shufazidian.com/gq/6/15/1/62_s508a12611386.jpg" height="129"  width="120" /></a></div><div class="g">明 · <a class="btnSFJ" href="javascript:void(0)" sfj="赵雍">赵雍</a> · 千字文<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/15/62_s508a12611386.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_690457" zt="0" tu="106_s174a12712387.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/17/106_s174a12712387.jpg" title="近代 · 沉曾植 · 论书轴诸帖" ><img src="https://wxapp-b.shufazidian.com/gq/6/17/1/106_s174a12712387.jpg" height="129"  width="120" /></a></div><div class="g">近代 · <a class="btnSFJ" href="javascript:void(0)" sfj="沉曾植">沉曾植</a> · 论书轴诸帖<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/17/106_s174a12712387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_690458" zt="0" tu="106_s175a1275387.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/17/106_s175a1275387.jpg" title="近代 · 沉曾植 · 论书轴诸帖" ><img src="https://wxapp.shufazidian.com/gq/6/17/1/106_s175a1275387.jpg" height="129"  width="120" /></a></div><div class="g">近代 · <a class="btnSFJ" href="javascript:void(0)" sfj="沉曾植">沉曾植</a> · 论书轴诸帖<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/17/106_s175a1275387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_691291" zt="0" tu="109_s685a1271387.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/17/109_s685a1271387.jpg" title="近代 · 王世镗 · 稿诀集字" ><img src="https://wxapp-b.shufazidian.com/gq/6/17/1/109_s685a1271387.jpg" height="129"  width="120" /></a></div><div class="g">近代 · <a class="btnSFJ" href="javascript:void(0)" sfj="王世镗">王世镗</a> · 稿诀集字<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/17/109_s685a1271387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_691292" zt="0" tu="109_s686a1277387.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/6/17/109_s686a1277387.jpg" title="近代 · 王世镗 · 稿诀集字" ><img src="https://wxapp.shufazidian.com/gq/6/17/1/109_s686a1277387.jpg" height="129"  width="120" /></a></div><div class="g">近代 · <a class="btnSFJ" href="javascript:void(0)" sfj="王世镗">王世镗</a> · 稿诀集字<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/17/109_s686a1277387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px;"><a id="gaoqing_692388" zt="0" tu="111_s279a1273387.jpg" rel="example_group" href="https://wxapp-b.shufazidian.com/gq/6/17/111_s279a1273387.jpg" title="近代 · 王世镗 · 章草散帖" ><img src="https://wxapp-b.shufazidian.com/gq/6/17/1/111_s279a1273387.jpg" height="129"  width="120" /></a></div><div class="g">近代 · <a class="btnSFJ" href="javascript:void(0)" sfj="王世镗">王世镗</a> · 章草散帖<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/6/17/111_s279a1273387.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:124px;"><a id="gaoqing_884374" zt="0" tu="92_bw838a10835.jpg" rel="example_group" href="https://wxapp.shufazidian.com/gq/7/17/92_bw838a10835.jpg" title="近代 · 王世鏜 · 书于右任先伯母房大夫人行述" ><img src="https://wxapp.shufazidian.com/gq/7/17/1/92_bw838a10835.jpg" height="124"  width="120" /></a></div><div class="g">近代 · <a class="btnSFJ" href="javascript:void(0)" sfj="王世鏜">王世鏜</a> · 书于右任先伯母房大夫人行述<div>　<a class="btnXiazai" href="javascript:void(0)" img="gq/7/17/92_bw838a10835.jpg" zi='永'>下载</a></div></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:173px"><a id="sf6_2335" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/shufa6/1d470af3ed1ea7ded28660adefc6df881.jpg"  title="如果不满意这么大，请看“矢量部分”找到原大的。"><img  src="https://wxapp-b.shufazidian.com/shufa6/1/1d470af3ed1ea7ded28660adefc6df881.jpg" height="173" width="120"/></a></div><div class="g">( *^_^* ) 请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="shufa6/1d470af3ed1ea7ded28660adefc6df881.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:306px"><a id="sf6_2336" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/shufa6/2564d020a0db9f684f12e55cb70bc2f5e.jpg"  title="如果不满意这么大，请看“矢量部分”找到原大的。"><img  src="https://wxapp-b.shufazidian.com/shufa6/1/2564d020a0db9f684f12e55cb70bc2f5e.jpg" height="306" width="120"/></a></div><div class="g">( *^_^* ) 请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="shufa6/2564d020a0db9f684f12e55cb70bc2f5e.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:390px"><a id="gwzhb_9229" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9229_106100833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9229_106100833.jpg" height="390" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9229_106100833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:355px"><a id="gwzhb_9230" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9230_10610833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9230_10610833.jpg" height="355" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9230_10610833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:129px"><a id="gwzhb_9231" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9231_106110833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9231_106110833.jpg" height="129" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9231_106110833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:362px"><a id="gwzhb_9232" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9232_10620833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9232_10620833.jpg" height="362" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9232_10620833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:351px"><a id="gwzhb_9233" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9233_10630833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9233_10630833.jpg" height="351" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9233_10630833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:367px"><a id="gwzhb_9234" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9234_10640833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9234_10640833.jpg" height="367" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9234_10640833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:469px"><a id="gwzhb_9235" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9235_10650833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9235_10650833.jpg" height="469" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9235_10650833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:459px"><a id="gwzhb_9236" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9236_10660833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9236_10660833.jpg" height="459" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9236_10660833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:447px"><a id="gwzhb_9237" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9237_10670833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9237_10670833.jpg" height="447" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9237_10670833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:480px"><a id="gwzhb_9238" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9238_10680833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9238_10680833.jpg" height="480" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9238_10680833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:390px"><a id="gwzhb_9239" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/guwenzileibian/9239_10690833.jpg" title="选自《古文字类编》" ><img  src="https://wxapp-b.shufazidian.com/guwenzileibian/1/9239_10690833.jpg" height="390" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="guwenzileibian/9239_10690833.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:298px"><a id="js_24458" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9210_57111016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9210_57111016.jpg"  height="298" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9210_57111016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:542px"><a id="js_24459" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9211_57121016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9211_57121016.jpg"  height="542" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9211_57121016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:245px"><a id="js_24460" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9212_57131016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9212_57131016.jpg"  height="245" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9212_57131016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:225px"><a id="js_24461" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9213_57141016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9213_57141016.jpg"  height="225" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9213_57141016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:197px"><a id="js_24462" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9214_57151016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9214_57151016.jpg"  height="197" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9214_57151016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:261px"><a id="js_24463" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9215_57161016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9215_57161016.jpg"  height="261" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9215_57161016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:271px"><a id="js_24464" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9216_57171016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9216_57171016.jpg"  height="271" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9216_57171016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:259px"><a id="js_24465" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9217_57181016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9217_57181016.jpg"  height="259" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9217_57181016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:210px"><a id="js_24466" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9218_57191016.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9218_57191016.jpg"  height="210" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9218_57191016.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:321px"><a id="js_24467" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9219_572101017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9219_572101017.jpg"  height="321" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9219_572101017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:293px"><a id="js_24468" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9220_57211017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9220_57211017.jpg"  height="293" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9220_57211017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:236px"><a id="js_24469" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9221_572111017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9221_572111017.jpg"  height="236" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9221_572111017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:206px"><a id="js_24470" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9222_572121017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9222_572121017.jpg"  height="206" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9222_572121017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:391px"><a id="js_24471" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9223_572131017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9223_572131017.jpg"  height="391" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9223_572131017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:278px"><a id="js_24472" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9224_572141017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9224_572141017.jpg"  height="278" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9224_572141017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:114px"><a id="js_24473" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9225_572151017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9225_572151017.jpg"  height="114" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9225_572151017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:257px"><a id="js_24474" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9226_572161017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9226_572161017.jpg"  height="257" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9226_572161017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:244px"><a id="js_24475" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9227_572171017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9227_572171017.jpg"  height="244" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9227_572171017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:263px"><a id="js_24476" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9228_572181017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9228_572181017.jpg"  height="263" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9228_572181017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:289px"><a id="js_24477" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9229_572191017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9229_572191017.jpg"  height="289" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9229_572191017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:204px"><a id="js_24478" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9230_572201017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9230_572201017.jpg"  height="204" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9230_572201017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:216px"><a id="js_24479" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9231_57221017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9231_57221017.jpg"  height="216" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9231_57221017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:247px"><a id="js_24480" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9232_572211017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9232_572211017.jpg"  height="247" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9232_572211017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:250px"><a id="js_24481" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9233_572221017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9233_572221017.jpg"  height="250" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9233_572221017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:134px"><a id="js_24482" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9234_572231017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9234_572231017.jpg"  height="134" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9234_572231017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:262px"><a id="js_24483" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9235_572241017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9235_572241017.jpg"  height="262" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9235_572241017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:246px"><a id="js_24484" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9236_572251017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9236_572251017.jpg"  height="246" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9236_572251017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:260px"><a id="js_24485" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9237_572261017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9237_572261017.jpg"  height="260" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9237_572261017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:276px"><a id="js_24486" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9238_572271017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9238_572271017.jpg"  height="276" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9238_572271017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:296px"><a id="js_24487" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9239_572281017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9239_572281017.jpg"  height="296" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9239_572281017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:364px"><a id="js_24488" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9240_572291017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9240_572291017.jpg"  height="364" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9240_572291017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:115px"><a id="js_24489" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9241_572301017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9241_572301017.jpg"  height="115" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9241_572301017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:247px"><a id="js_24490" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9242_57231017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9242_57231017.jpg"  height="247" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9242_57231017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:268px"><a id="js_24491" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9243_57241017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9243_57241017.jpg"  height="268" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9243_57241017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:226px"><a id="js_24492" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9244_57251017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9244_57251017.jpg"  height="226" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9244_57251017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:446px"><a id="js_24493" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9245_57261017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9245_57261017.jpg"  height="446" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9245_57261017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:200px"><a id="js_24494" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9246_57271017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9246_57271017.jpg"  height="200" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9246_57271017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:388px"><a id="js_24495" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9247_57281017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9247_57281017.jpg"  height="388" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9247_57281017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:262px"><a id="js_24496" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9248_57291017.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9248_57291017.jpg"  height="262" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9248_57291017.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:250px"><a id="js_24497" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9249_573101018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9249_573101018.jpg"  height="250" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9249_573101018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:297px"><a id="js_24498" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9250_57311018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9250_57311018.jpg"  height="297" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9250_57311018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:348px"><a id="js_24499" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9251_573111018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9251_573111018.jpg"  height="348" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9251_573111018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:226px"><a id="js_24500" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9252_573121018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9252_573121018.jpg"  height="226" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9252_573121018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:334px"><a id="js_24501" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9253_573131018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9253_573131018.jpg"  height="334" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9253_573131018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:96px"><a id="js_24502" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9254_573141018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9254_573141018.jpg"  height="96" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9254_573141018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:232px"><a id="js_24503" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9255_573151018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9255_573151018.jpg"  height="232" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9255_573151018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:213px"><a id="js_24504" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9256_573161018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9256_573161018.jpg"  height="213" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9256_573161018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:261px"><a id="js_24505" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9257_573171018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9257_573171018.jpg"  height="261" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9257_573171018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:244px"><a id="js_24506" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9258_573181018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9258_573181018.jpg"  height="244" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9258_573181018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:213px"><a id="js_24507" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9259_573191018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9259_573191018.jpg"  height="213" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9259_573191018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:202px"><a id="js_24508" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9260_573201018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9260_573201018.jpg"  height="202" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9260_573201018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:262px"><a id="js_24509" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9261_57321018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9261_57321018.jpg"  height="262" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9261_57321018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:237px"><a id="js_24510" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9262_573211018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9262_573211018.jpg"  height="237" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9262_573211018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:239px"><a id="js_24511" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9263_573221018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9263_573221018.jpg"  height="239" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9263_573221018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:253px"><a id="js_24512" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9264_573231018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9264_573231018.jpg"  height="253" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9264_573231018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:218px"><a id="js_24513" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9265_573241018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9265_573241018.jpg"  height="218" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9265_573241018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:240px"><a id="js_24514" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9266_573251018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9266_573251018.jpg"  height="240" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9266_573251018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:256px"><a id="js_24515" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9267_573261018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9267_573261018.jpg"  height="256" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9267_573261018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:248px"><a id="js_24516" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9268_573271018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9268_573271018.jpg"  height="248" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9268_573271018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:227px"><a id="js_24517" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9269_573281018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9269_573281018.jpg"  height="227" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9269_573281018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:243px"><a id="js_24518" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9270_573291018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9270_573291018.jpg"  height="243" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9270_573291018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:225px"><a id="js_24519" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9271_573301018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9271_573301018.jpg"  height="225" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9271_573301018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:208px"><a id="js_24520" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9272_57331018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9272_57331018.jpg"  height="208" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9272_57331018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:372px"><a id="js_24521" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9273_573311018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9273_573311018.jpg"  height="372" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9273_573311018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:284px"><a id="js_24522" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9274_57341018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9274_57341018.jpg"  height="284" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9274_57341018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:241px"><a id="js_24523" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9275_57351018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9275_57351018.jpg"  height="241" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9275_57351018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:202px"><a id="js_24524" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9276_57361018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9276_57361018.jpg"  height="202" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9276_57361018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:342px"><a id="js_24525" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9277_57371018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9277_57371018.jpg"  height="342" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9277_57371018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:219px"><a id="js_24526" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9278_57381018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9278_57381018.jpg"  height="219" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9278_57381018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:334px"><a id="js_24527" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9279_57391018.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9279_57391018.jpg"  height="334" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9279_57391018.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:203px"><a id="js_24528" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9280_574101019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9280_574101019.jpg"  height="203" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9280_574101019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:237px"><a id="js_24529" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9281_57411019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9281_57411019.jpg"  height="237" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9281_57411019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:244px"><a id="js_24530" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9282_574111019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9282_574111019.jpg"  height="244" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9282_574111019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:279px"><a id="js_24531" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9283_574121019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9283_574121019.jpg"  height="279" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9283_574121019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:277px"><a id="js_24532" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9284_574131019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9284_574131019.jpg"  height="277" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9284_574131019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:210px"><a id="js_24533" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9285_574141019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9285_574141019.jpg"  height="210" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9285_574141019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:154px"><a id="js_24534" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9286_574151019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9286_574151019.jpg"  height="154" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9286_574151019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:174px"><a id="js_24535" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9287_574161019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9287_574161019.jpg"  height="174" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9287_574161019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:235px"><a id="js_24536" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9288_574171019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9288_574171019.jpg"  height="235" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9288_574171019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:122px"><a id="js_24537" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9289_574181019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9289_574181019.jpg"  height="122" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9289_574181019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:237px"><a id="js_24538" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9290_574191019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9290_574191019.jpg"  height="237" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9290_574191019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:245px"><a id="js_24539" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9291_574201019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9291_574201019.jpg"  height="245" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9291_574201019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:270px"><a id="js_24540" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9292_57421019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9292_57421019.jpg"  height="270" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9292_57421019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:258px"><a id="js_24541" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9293_574211019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9293_574211019.jpg"  height="258" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9293_574211019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:222px"><a id="js_24542" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9294_574221019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9294_574221019.jpg"  height="222" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9294_574221019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:213px"><a id="js_24543" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9295_574231019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9295_574231019.jpg"  height="213" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9295_574231019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:241px"><a id="js_24544" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9296_574241019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9296_574241019.jpg"  height="241" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9296_574241019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:189px"><a id="js_24545" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9297_574251019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9297_574251019.jpg"  height="189" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9297_574251019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:232px"><a id="js_24546" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9298_574261019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9298_574261019.jpg"  height="232" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9298_574261019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:389px"><a id="js_24547" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9299_574271019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9299_574271019.jpg"  height="389" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9299_574271019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:255px"><a id="js_24548" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9300_574281019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9300_574281019.jpg"  height="255" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9300_574281019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:285px"><a id="js_24549" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9301_574291019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9301_574291019.jpg"  height="285" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9301_574291019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:244px"><a id="js_24550" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9302_574301019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9302_574301019.jpg"  height="244" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9302_574301019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:193px"><a id="js_24551" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9303_57431019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9303_57431019.jpg"  height="193" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9303_57431019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:243px"><a id="js_24552" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9304_574311019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9304_574311019.jpg"  height="243" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9304_574311019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:214px"><a id="js_24553" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9305_574321019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9305_574321019.jpg"  height="214" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9305_574321019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:214px"><a id="js_24554" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9306_574331019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9306_574331019.jpg"  height="214" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9306_574331019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:250px"><a id="js_24555" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9307_57441019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9307_57441019.jpg"  height="250" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9307_57441019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:239px"><a id="js_24556" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9308_57451019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9308_57451019.jpg"  height="239" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9308_57451019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:246px"><a id="js_24557" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9309_57461019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9309_57461019.jpg"  height="246" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9309_57461019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:286px"><a id="js_24558" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9310_57471019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9310_57471019.jpg"  height="286" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9310_57471019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:266px"><a id="js_24559" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9311_57481019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9311_57481019.jpg"  height="266" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9311_57481019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:205px"><a id="js_24560" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9312_57491019.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9312_57491019.jpg"  height="205" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9312_57491019.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:450px"><a id="js_24561" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9313_575101020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9313_575101020.jpg"  height="450" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9313_575101020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:255px"><a id="js_24562" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9314_57511020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9314_57511020.jpg"  height="255" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9314_57511020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:294px"><a id="js_24563" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9315_575111020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9315_575111020.jpg"  height="294" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9315_575111020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:173px"><a id="js_24564" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9316_575121020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9316_575121020.jpg"  height="173" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9316_575121020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:132px"><a id="js_24565" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9317_575131020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9317_575131020.jpg"  height="132" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9317_575131020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:281px"><a id="js_24566" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9318_575141020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9318_575141020.jpg"  height="281" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9318_575141020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:128px"><a id="js_24567" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9319_575151020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9319_575151020.jpg"  height="128" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9319_575151020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:85px"><a id="js_24568" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9320_575161020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9320_575161020.jpg"  height="85" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9320_575161020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:87px"><a id="js_24569" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9321_575171020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9321_575171020.jpg"  height="87" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9321_575171020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:90px"><a id="js_24570" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9322_575181020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9322_575181020.jpg"  height="90" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9322_575181020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:279px"><a id="js_24571" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9323_57521020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9323_57521020.jpg"  height="279" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9323_57521020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:296px"><a id="js_24572" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9324_57531020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9324_57531020.jpg"  height="296" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9324_57531020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:299px"><a id="js_24573" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9325_57541020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9325_57541020.jpg"  height="299" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9325_57541020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:186px"><a id="js_24574" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9326_57551020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9326_57551020.jpg"  height="186" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9326_57551020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:337px"><a id="js_24575" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9327_57561020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9327_57561020.jpg"  height="337" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9327_57561020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:334px"><a id="js_24576" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9328_57571020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9328_57571020.jpg"  height="334" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9328_57571020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:174px"><a id="js_24577" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9329_57581020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9329_57581020.jpg"  height="174" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9329_57581020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:210px"><a id="js_24578" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9330_57591020.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9330_57591020.jpg"  height="210" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9330_57591020.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:123px"><a id="js_24579" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9331_576101021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9331_576101021.jpg"  height="123" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9331_576101021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:669px"><a id="js_24580" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9332_57611021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9332_57611021.jpg"  height="669" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9332_57611021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:370px"><a id="js_24581" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9333_576111021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9333_576111021.jpg"  height="370" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9333_576111021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:132px"><a id="js_24582" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9334_576121021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9334_576121021.jpg"  height="132" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9334_576121021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:132px"><a id="js_24583" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9335_576131021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9335_576131021.jpg"  height="132" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9335_576131021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:145px"><a id="js_24584" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9336_576141021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9336_576141021.jpg"  height="145" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9336_576141021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:132px"><a id="js_24585" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9337_576151021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9337_576151021.jpg"  height="132" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9337_576151021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:232px"><a id="js_24586" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9338_576161021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9338_576161021.jpg"  height="232" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9338_576161021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:143px"><a id="js_24587" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9339_576171021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9339_576171021.jpg"  height="143" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9339_576171021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:529px"><a id="js_24588" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9340_57621021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9340_57621021.jpg"  height="529" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9340_57621021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:91px"><a id="js_24589" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9341_57631021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9341_57631021.jpg"  height="91" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9341_57631021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:219px"><a id="js_24590" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9342_57641021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9342_57641021.jpg"  height="219" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9342_57641021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:292px"><a id="js_24591" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9343_57651021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9343_57651021.jpg"  height="292" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9343_57651021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:283px"><a id="js_24592" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9344_57661021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9344_57661021.jpg"  height="283" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9344_57661021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:226px"><a id="js_24593" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9345_57671021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9345_57671021.jpg"  height="226" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9345_57671021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:179px"><a id="js_24594" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9346_57681021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9346_57681021.jpg"  height="179" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9346_57681021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:98px"><a id="js_24595" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9347_57691021.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9347_57691021.jpg"  height="98" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9347_57691021.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:223px"><a id="js_24596" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9348_577101022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9348_577101022.jpg"  height="223" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9348_577101022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:173px"><a id="js_24597" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9349_57711022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9349_57711022.jpg"  height="173" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9349_57711022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:127px"><a id="js_24598" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9350_57721022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9350_57721022.jpg"  height="127" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9350_57721022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:235px"><a id="js_24599" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9351_57731022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9351_57731022.jpg"  height="235" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9351_57731022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:146px"><a id="js_24600" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9352_57741022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9352_57741022.jpg"  height="146" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9352_57741022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:110px"><a id="js_24601" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9353_57751022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9353_57751022.jpg"  height="110" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9353_57751022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:67px"><a id="js_24602" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9354_57761022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9354_57761022.jpg"  height="67" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9354_57761022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:278px"><a id="js_24603" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9355_57771022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9355_57771022.jpg"  height="278" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9355_57771022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:282px"><a id="js_24604" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9356_57781022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9356_57781022.jpg"  height="282" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9356_57781022.jpg" zi='永'>下载</a></div></div></div><div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:271px"><a id="js_24605" zt="0" tu="0" rel="example_group" href="https://wxapp-b.shufazidian.com/jinshi/2/9357_57791022.jpg" title="来自《金石大字典》" ><img  src="https://wxapp-b.shufazidian.com/jinshi/2/1/9357_57791022.jpg"  height="271" width="120"/></a></div><div class="g">请点击放大看<br><a class="btnXiazai" href="javascript:void(0)" img="jinshi/2/9357_57791022.jpg" zi='永'>下载</a></div></div></div>			
+					<div class="woo"><div class="j" style="width:142px;"><div class="mbpho" style=" width:120px;height:250px;"><a rel="example_group" href="image/app_e.png" title="."><img src="image/app.png" height="250"></a></div><div class="g">扫一扫下载本站APP</div></div></div></div>
+				<div class="woo-pager"></div>
+			</div>
+	
+		</div>
+		<!-- Woo holder over -->
+	
+	</div>
+	<div class="footer">
+
+		<div style="width:960px; height:96px; padding:20px; margin:0 auto; " id="ad_b">
+			<!--img src="image/dibuerweima.gif" width="950" height="166"-->
+			<script type="text/javascript" src="//ace.sfzd.cn/site/mhgi_n_w_p/static/wj.js"></script>
+		</div>
+		<div class="pt12" style=" margin:0 auto; width:800px;text-align:center; padding-top:15px;">
+			<p style="background-color:#CCCCCC">&nbsp;</p>
+		</div>
+	</div>
+
+	<script>
+		var userInfo = null;
+		// var userInfo={"vip":1};
+		$(function() {
+			$('<div id="mycontrols"><a href="javascript:;" id="gotop"></a></div>').appendTo('body');
+			getUserInfo(function() {
+				var conf = {
+					"arrform": ['collect'],
+					"arrsplit": '',
+					"arrmasnw": 155,
+					"arrmargin": 11,
+					"arrfmasnw": 0,
+					"arrgap": 0,
+					"gotop": '#gotop',
+					"resize": true,
+					"onScroll": function(tp) {
+						// tp current scrolltop
+						//			if( (typeof ALREADYNOTICED === 'undefined' || !ALREADYNOTICED) && tp >= 1000 ){
+						//				ALREADYNOTICED = true
+						//				alert("login")
+						//			}
+						$("a[rel=example_group]").unbind("click");
+						$("a[rel=example_group]").fancybox({
+							'transitionIn': 'none',
+							'transitionOut': 'none',
+							'titlePosition': 'over',
+							'titleFormat': function(title, currentArray, currentIndex, currentOpts) {
+								var gaoqing_id = currentOpts.orig.prevObject.attr("id");
+								return '<span id="fancybox-title-over">' + (title.length ? ' &nbsp; ' + title : '') + '<a class="fancybox-fav" gaoqing_id="' + gaoqing_id + '" href="javascript:void(0)" style="font-size:16px; color:#FFFFFF">-收藏-</a></span>';
+								//	return '<span id="fancybox-title-over">图片 ' + (currentIndex + 1) + ' / ' + currentArray.length + (title.length ? ' &nbsp; ' + title : '') + '</span>';
+							}
+						});
+
+						$(".fancybox-fav").unbind("click").bind("click", function() {
+							event.preventDefault();
+							var gaoqing_id = $(this).attr("gaoqing_id");
+							var atag = $("#" + gaoqing_id);
+							var imgpath = atag.attr("href");
+							var name = atag.attr("title");
+							var zt = atag.attr("zt");
+							var tu = atag.attr("tu");
+							var h = atag.children("img").attr("height");
+							// imgpath,name,h,zt,tu
+							$.ajax({
+								url: "https://wxapp-a.shufazidian.com/storm.php/web_collectByUnionid?user_id=" + userInfo.id + "&imgpath=" + encodeURI(imgpath) +
+									"&name=" + encodeURI(name) + "&h=" + h + "&zt=" + zt + "&tu=" + tu,
+								type: "GET",
+								dataType: "jsonp",
+								jsonpCallback: "jsonp_callback",
+								success: function(data) {
+									$.toast({
+										text: data.msg,
+										position: 'mid-center',
+										stack: false
+									})
+								}
+							});
+							console.log(imgpath, name, h);
+						});
+
+						$(".btnYuantie").unbind("click").bind("click", function() {
+							var key = $(this).attr("key");
+							if (userInfo) {
+								if (userInfo.vip == 0) {
+									showVip();
+								}
+								else{
+									//window.location="https://zitie.shufazidian.com/img/"+key;
+									window.open('https://zitie.shufazidian.com/img/'+key);
+								}
+							} else {
+								login();
+							}
+						});
+
+						$(".btnXiazai").unbind("click").bind("click", function() {
+							var img = $(this).attr("img");
+							var zi = $(this).attr("zi");
+							if (userInfo) {
+								if (userInfo.vip == 0) {
+									showVip();
+								}
+								else{
+									dd3(img,zi);
+								}
+							} else {
+								login();
+							}
+						});
+
+						$(".btnSFJ").unbind("click").bind("click", function() {
+							var sfj = $(this).attr("sfj");
+							if (userInfo) {
+								if (userInfo.vip == 0) {
+									showVip();
+								}
+								else{
+									//window.location="https://zitie.shufazidian.com/img/"+key;
+									window.open('https://www.shufazidian.com/j_new.php?who='+sfj);
+								}
+							} else {
+								login();
+							}
+						});
+
+						if (userInfo && userInfo.vip == 1) {
+							$('#ad_a').hide();
+							$('#ad_b').hide();
+							document.oncontextmenu=new Function("event.returnValue=true"); //允许右键
+
+						} else {
+							$("a[rel=example_group]").bind("click", function() {
+								event.preventDefault();
+								if (userInfo) {
+									showVip();
+								} else {
+									login();
+								}
+							});
+						}
+
+						document.getElementById("woo-loading").style.display = "none";
+					}
+				}
+
+				// Let's go.
+				$.Woo(conf);
+			});
+
+			$("#btnCloseDialog").click(function() {
+				closeBg();
+			});
+
+
+			window.addEventListener('message', function(e) {
+				if (e.origin == "https://wxapp-a.shufazidian.com") {
+					$("#wxLogin").empty();
+					closeBg();
+					$.cookie('user_id', e.data.id, {
+						expires: 7
+					});
+					getUserInfo(function() {
+						if (userInfo.vip == 0) {
+							showVip();
+						}
+					});
+				}
+			});
+		})
+	</script>
+	<script>
+		// var addFavorite =function(){
+		// 	try {
+		// 		window.external.addFavorite("https://www.shufazidian.com", "书法字典");
+		// 	} catch (e) {
+		// 		try {
+		// 			window.sidebar.addPanel("书法字典", "https://www.shufazidian.com", "");
+		// 		} catch (e) {
+		// 			alert("加入收藏失败，请使用Ctrl+D进行添加");
+		// 		}
+		// 	}
+		// };
+		var login = function() {
+			showBg('dialog', 'dialog_content');
+			$('#wxLogin').show();
+			$('#payQrcode').hide();
+			$('#vipForm').hide();
+			var obj = new WxLogin({
+				self_redirect: true,
+				id: "wxLogin",
+				appid: "wx5d5e6308e4f2ea4e",
+				scope: "snsapi_login",
+				redirect_uri: "https://wxapp-a.shufazidian.com/storm.php/web_wechat_login"
+			});
+		};
+		var showVip = function() {
+			showBg('dialog', 'dialog_content');
+			$('#wxLogin').hide();
+			$('#payQrcode').hide();
+			$('#vipForm').show();
+		};
+
+		var payVip = function() {
+			var vip_type = $('input[type="radio"][name="vip_type"]:checked').val();
+			$.ajax({
+				url: "https://wxapp-a.shufazidian.com/storm.php/web_wechat_pay2?user_id=" + userInfo.id + "&vip_type=" + vip_type,
+				type: "GET",
+				dataType: "jsonp",
+				jsonpCallback: "jsonp_callback",
+				success: function(data) {
+					$('#payQrcode').show();
+					$('#vipForm').hide();
+					$('#payQrcode_inner').empty();
+					$('#payQrcode_inner').qrcode({
+						text: data.code_url
+					});
+				}
+			});
+			var timer = 3000;
+			var timerCnt = 0;
+			t = function() {
+				timerCnt = timerCnt + 1;
+				getUserInfo(function() {
+					if (userInfo.vip == 1) {
+						$.toast({
+							text: '支付成功',
+							position: 'mid-center',
+							stack: false,
+							hideAfter: 2000,
+							icon: 'success'
+						})
+						closePay();
+					} else if (timerCnt > 60) {
+						$.toast({
+							text: '支付超时，请刷新',
+							position: 'mid-center',
+							stack: false,
+							hideAfter: 2000,
+							icon: 'info'
+						})
+						closePay();
+					} else {
+						setTimeout(t, timer);
+					}
+				});
+			}
+			setTimeout(t, timer);
+		}
+
+		var closePay = function() {
+			closeBg();
+		}
+		var getUserInfo = function(callback) {
+			var user_id = $.cookie('user_id');
+			if (user_id != null) {
+				$('#aLogin').hide();
+				$('#aUserCenter').show();
+				$.ajax({
+					url: "https://wxapp-a.shufazidian.com/storm.php/web_member_info?user_id=" + user_id,
+					type: "GET",
+					dataType: "jsonp",
+					jsonpCallback: "jsonp_callback", //jQ 自动分配的回调函数的名称进行重命名
+					success: function(data) {
+						userInfo = data;
+						if (callback != null) {
+							callback();
+						}
+					}
+				});
+			} else {
+				$('#ad_a').show();
+				$('#ad_b').show();
+				$('#aLogin').show();
+				$('#aUserCenter').hide();
+				if (callback != null) {
+					callback();
+				}
+				document.oncontextmenu=new Function("event.returnValue=false"); ////禁止右键
+			}
+		};
+	</script>
+	<script>
+		var _hmt = _hmt || [];
+		(function() {
+			var hm = document.createElement("script");
+			hm.src = "https://hm.baidu.com/hm.js?5ac259f575081df787744e91bb73f04e";
+			var s = document.getElementsByTagName("script")[0];
+			s.parentNode.insertBefore(hm, s);
+		})();
+	</script>
+
+	<script type="text/javascript">
+		//显示灰色JS遮罩层 
+		function showBg(ct, content) {
+			var bH = $("body").height();
+			var bW = $("body").width() + 16;
+			var objWH = getObjWh(ct);
+			$("#fullbg").css({
+				width: bW,
+				height: bH,
+				display: "block"
+			});
+			var tbT = objWH.split("|")[0] + "px";
+			var tbL = objWH.split("|")[1] + "px";
+			$("#" + ct).css({
+				top: tbT,
+				left: tbL,
+				display: "block"
+			});
+			$("#" + content).show();
+			$(window).scroll(function() {
+				resetBg()
+			});
+			$(window).resize(function() {
+				resetBg()
+			});
+		}
+
+		function getObjWh(obj) {
+			var st = document.documentElement.scrollTop; //滚动条距顶部的距离 
+			var sl = document.documentElement.scrollLeft; //滚动条距左边的距离 
+			var ch = document.documentElement.clientHeight; //屏幕的高度 
+			var cw = document.documentElement.clientWidth; //屏幕的宽度 
+			var objH = $("#" + obj).height(); //浮动对象的高度 
+			var objW = $("#" + obj).width(); //浮动对象的宽度 
+			var objT = Number(st) + (Number(ch) - Number(objH)) / 2;
+			var objL = Number(sl) + (Number(cw) - Number(objW)) / 2;
+			return objT + "|" + objL;
+		}
+
+		function resetBg() {
+			var fullbg = $("#fullbg").css("display");
+			if (fullbg == "block") {
+				var bH2 = $("body").height();
+				var bW2 = $("body").width() + 16;
+				$("#fullbg").css({
+					width: bW2,
+					height: bH2
+				});
+				var objV = getObjWh("dialog");
+				var tbT = objV.split("|")[0] + "px";
+				var tbL = objV.split("|")[1] + "px";
+				$("#dialog").css({
+					top: tbT,
+					left: tbL
+				});
+			}
+		}
+
+		//关闭灰色JS遮罩层和操作窗口 
+		function closeBg() {
+			$("#fullbg").css("display", "none");
+			$("#dialog").css("display", "none");
+			$("#fancybox-close").trigger("click");
+		}
+		//下载图片
+		function dd3(imgsrc, name) {
+			const image = new Image();
+			// 解决跨域 Canvas 污染问题
+			image.setAttribute('crossOrigin', 'anonymous');
+			image.onload = function () {
+				const canvas = document.createElement('canvas');
+				canvas.width = image.width;
+				canvas.height = image.height;
+				const context = canvas.getContext('2d');
+				context.drawImage(image, 0, 0, image.width, image.height);
+				const url = canvas.toDataURL('image/png');
+				const a = document.createElement('a');
+				const event = new MouseEvent('click');
+				a.download = name || 'photo';
+				a.href = url;
+				a.dispatchEvent(event);
+			};
+			image.src = imgsrc;
+		}
+	</script>
+	<style type="text/css">
+		* {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 15px;
+		}
+
+		#fullbg {
+			background-color: Gray;
+			display: none;
+			z-index: 2003;
+			position: absolute;
+			left: 0px;
+			top: 0px;
+			filter: Alpha(Opacity=30);
+			/* IE */
+			-moz-opacity: 0.4;
+			/* Moz + FF */
+			opacity: 0.4;
+		}
+
+		#dialog {
+			position: absolute;
+			width: 320px;
+			height: 510px;
+			background: #ffffff;
+			display: none;
+			z-index: 2005;
+			box-shadow: 5px 5px 30px 5px;
+		}
+
+		#dialog_content {
+			padding: 0 5px;
+			display: none;
+		}
+
+		.row_vip {
+			margin: 10px 40px;
+			font-size: 20px;
+		}
+
+		.radio_vip_type {
+			margin-right: 10px
+		}
+
+		#btnPayVip {
+			font-size: 20px;
+			padding: 4px 30px;
+			background: #339900;
+			color: white;
+			border: none;
+			margin-left: 40px;
+			margin-top: 20px;
+			cursor: pointer;
+		}
+
+		#payQrcode_inner {
+			margin: 30px 26px;
+		}
+
+		.pay_title {
+			font-size: 16px;
+			margin-left: 84px;
+			margin-top: 40px;
+		}
+
+		.fancybox-fav {
+			float: right;
+		}
+	</style>
+    
+<script language="javascript">
+//禁止拖拽图片到新窗口
+	for(i in document.images)document.images[i].ondragstart=imgdragstart;
+</script>
+
+</body>
+
+</html>
